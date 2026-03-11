@@ -1,6 +1,7 @@
 import { useCallback, useEffect } from 'react';
 import type { Card, Rating } from '../types';
 import { RATING_LABELS } from '../types';
+import { Markdown } from './Markdown';
 
 interface FlashcardProps {
   card: Card;
@@ -57,9 +58,9 @@ export function Flashcard({ card, onRate, isFlipped, onFlip }: FlashcardProps) {
           <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide mb-2">
             {card.category}
           </span>
-          <p className="text-lg text-zinc-800 dark:text-zinc-100 text-center leading-relaxed">
-            {card.front}
-          </p>
+          <div className="text-lg text-zinc-800 dark:text-zinc-100 text-center leading-relaxed">
+            <Markdown>{card.front}</Markdown>
+          </div>
           <p className="mt-4 text-sm text-zinc-500 dark:text-zinc-400">Space or click to flip</p>
         </div>
         <div
@@ -69,9 +70,9 @@ export function Flashcard({ card, onRate, isFlipped, onFlip }: FlashcardProps) {
           <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide mb-2">
             Answer
           </span>
-          <p className="text-lg text-zinc-800 dark:text-zinc-100 text-center leading-relaxed">
-            {card.back}
-          </p>
+          <div className="text-lg text-zinc-800 dark:text-zinc-100 text-left leading-relaxed w-full">
+            <Markdown>{card.back}</Markdown>
+          </div>
           <div className="mt-6 flex flex-wrap gap-2 justify-center">
             {([1, 2, 3, 4] as const).map((r) => (
               <button

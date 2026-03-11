@@ -87,12 +87,12 @@ export function DeckManager({ cards, onUpdateCards, onResetToSeed }: DeckManager
             onChange={(e) => setNewFront(e.target.value)}
             className="rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 px-3 py-2 text-zinc-800 dark:text-zinc-100 placeholder-zinc-400"
           />
-          <input
-            type="text"
-            placeholder="Answer (back)"
+          <textarea
+            placeholder="Answer (back) — supports Markdown and code blocks"
             value={newBack}
             onChange={(e) => setNewBack(e.target.value)}
-            className="rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 px-3 py-2 text-zinc-800 dark:text-zinc-100 placeholder-zinc-400"
+            rows={3}
+            className="rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 px-3 py-2 text-zinc-800 dark:text-zinc-100 placeholder-zinc-400 resize-y"
           />
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -183,11 +183,11 @@ function EditCardForm({
         onChange={(e) => setFront(e.target.value)}
         className="w-full rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 px-3 py-2 text-zinc-800 dark:text-zinc-100"
       />
-      <input
-        type="text"
+      <textarea
         value={back}
         onChange={(e) => setBack(e.target.value)}
-        className="w-full rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 px-3 py-2 text-zinc-800 dark:text-zinc-100"
+        rows={4}
+        className="w-full rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-zinc-800 px-3 py-2 text-zinc-800 dark:text-zinc-100 resize-y"
       />
       <select
         value={category}

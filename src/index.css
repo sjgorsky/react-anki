@@ -23,6 +23,17 @@ body {
   min-height: 100vh;
 }
 
+/* Markdown typography tweaks */
+.prose {
+  --tw-prose-body: theme(colors.zinc.800);
+  --tw-prose-headings: theme(colors.zinc.900);
+}
+
+.dark .prose {
+  --tw-prose-body: theme(colors.zinc.100);
+  --tw-prose-headings: theme(colors.zinc.50);
+}
+
 /* Flashcard flip */
 .flip-card-inner {
   transform-style: preserve-3d;
